@@ -2,18 +2,175 @@
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#20364a">
 <title>努力値ノート｜ファイアレッド</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#20364a;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{background:#20364a;color:white}header>div,main,nav{max-width:1080px;margin:auto;padding:18px}header>div,.row,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header b{font-size:21px}header small{color:#dde7ed}header i{width:28px;height:28px;border-radius:50%;background:linear-gradient(#ef6856 44%,#20364a 44% 56%,white 56%);position:relative}header i:after{content:"";position:absolute;inset:9px;border:2px solid #20364a;background:white;border-radius:50%}
-nav{padding-block:6px;gap:0}nav button{background:none;border:0;border-radius:0;border-bottom:3px solid transparent;flex:1;font-weight:bold}nav .on{border-color:#c84434;color:#b43829}aside{background:white;border-bottom:1px solid #dbe1e6}
-button,input,select{font:inherit;color:inherit;background:white;border:1px solid #bccad3;border-radius:9px;padding:7px 11px;min-height:44px;min-width:0;max-width:100%}input,select{font-size:16px}button,summary,label{cursor:pointer;touch-action:manipulation}button:active{transform:scale(.98)}button:disabled{opacity:.6;cursor:default}@media(hover:hover){button:hover{border-color:#588090;background:#eff6fa;color:#20364a}}
-.primary{background:#c34031;color:white;border-color:#c34031;font-weight:bold}.sel{color:#06675f;background:#e7f6f3;border-color:#349185}.split{display:grid;grid-template-columns:45fr 55fr;gap:16px;align-items:start}section,dialog{background:white;padding:20px;border:1px solid #dbe2e7;border-radius:16px;min-width:0;overflow-wrap:anywhere}h2{font-size:19px;margin:0}small,.hint{font-size:13px;color:#536979}p{margin:10px 0}.push{margin-left:auto}.grow{flex:1}.wide{width:100%}.line{border-top:1px solid #dce4e9;padding:12px 0}.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;text-align:center;margin:6px 0}.stats>div{background:#f2f5f7;border-radius:6px;padding:3px 0}.stats small,button small{display:block}.stats input{width:100%;padding:3px;text-align:center}.stats label{min-width:0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.foe{display:flex;border:1px solid #cbd6de;border-radius:11px;overflow:hidden;min-width:0}.foe button{border:0;border-radius:0;padding:10px 3px}.star{color:#936500;width:32px;background:#faf8f0;font-size:20px}.foe small,.plus{color:#116e65}.tag{color:#ac392a;font-weight:bold}.box{background:#eff5f7;border-radius:10px;padding:12px;margin:12px 0}.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.chips button{text-align:left;padding:6px 9px;overflow-wrap:anywhere}.chips small{font-size:12px}summary{padding:7px 0}dialog{width:min(94%,570px);max-height:88dvh;color:inherit}dialog::backdrop{background:#12233788}input[type=checkbox]{min-height:0;width:18px;height:18px;vertical-align:middle;accent-color:#12786e}fieldset{border:1px solid #ccd8df;border-radius:8px;margin:10px 0;min-width:0}form>label{display:block;margin:12px 0}.status{margin-left:auto;font-size:12px}#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;background:#20364a;color:white;padding:9px 15px;border-radius:12px;pointer-events:none;z-index:4}progress{width:100%;height:7px;accent-color:#12786e}a{color:#245e85}
-@media(max-width:850px){.split{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}main,header>div{padding:12px}section,dialog{padding:14px}nav{padding:3px}nav button{padding:5px 2px;font-size:14px}.stats small{font-size:11px}.status{font-size:11px}header small{font-size:11px}.stats:has(input){grid-template-columns:repeat(3,1fr)}}
-.chips small{min-height:2.8em;line-height:1.4}.chips button{align-content:center}
-@media(max-width:850px){.chips small{font-size:11px;min-height:1.5em}.chips button{padding:5px 7px}.split{gap:10px}.line{padding:7px 0}}
+:root {
+ color-scheme: light;
+ --ink:#1e3445; --muted:#506473; --line:#d4dede; --paper:#fff; --bg:#f2f5f4;
+ --red:#ac3729; --red-pale:#fcf0ec; --green:#096455; --green-pale:#e9f5ee;
+ font:15px/1.55 system-ui,"Yu Gothic",Meiryo,sans-serif; color:var(--ink);
+ font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg)}
+header{background:#20364a;color:white}
+header>div,nav,main{max-width:1100px;margin:auto;padding-inline:20px}
+header>div{min-height:56px;display:flex;align-items:center;gap:10px}
+h1,h2,h3,p{margin:0}
+h1{font-size:21px;letter-spacing:.02em}
+header small{color:#e0e9ec}
+header i{width:24px;height:24px;flex:none;border-radius:50%;background:linear-gradient(#fa8068 44%,#20364a 44% 56%,white 56%);position:relative}
+header i:after{content:"";position:absolute;inset:8px;border:1.5px solid #20364a;border-radius:50%;background:white}
+.status{margin-left:auto;color:#f1f4f6;font-size:12px;white-space:nowrap}
+aside{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line);background:var(--paper)}
+nav{display:flex;gap:2px}
+button,input,select{font:inherit;color:inherit;border:1px solid #b6c6ca;border-radius:8px;background:white;padding:8px 12px;min-width:0;max-width:100%;min-height:44px}
+button,summary{cursor:pointer;touch-action:manipulation}
+nav button{border:0;border-radius:0;border-bottom:3px solid transparent;background:transparent;font-weight:650;padding-inline:18px}
+nav .on{color:var(--red);border-bottom-color:var(--red)}
+input,select{font-size:16px}
+:focus-visible{outline:3px solid #216da2;outline-offset:2px}
+button:disabled{cursor:default;color:#677983;background:#f4f6f6}
+@media(hover:hover){button:not(:disabled):hover{border-color:#657e87;background:#eff5f4}nav button:hover{color:var(--red)}}
+main{padding-block:18px 32px}
+h2{font-size:19px;letter-spacing:.01em;line-height:1.4}
+h3{font-size:15px}
+small,.hint{font-size:13px;color:var(--muted)}
+p{margin:9px 0}
+section,dialog{background:var(--paper);min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:14px;padding:18px}
+dialog{color:inherit;width:min(calc(100% - 24px),580px);max-height:88vh;max-height:88dvh}
+dialog::backdrop{background:#10243477}
+dialog h2{margin-bottom:12px}
+.row,.section-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.section-head{justify-content:space-between;margin-bottom:12px}
+.row small{color:var(--muted)}
+.push{margin-left:auto}.grow{flex:1}.wide{width:100%}
+.primary{background:var(--red);border-color:var(--red);color:white;font-weight:bold}
+@media(hover:hover){button.primary:hover{color:#fff;background:#8b2e24}}
+.sel{background:var(--green-pale);color:var(--green);border-color:#55a390}
+.plus{color:var(--green)}
+.tag,.warn{color:var(--red);font-weight:650}
+.box,.note{background:#f2f6f5;border-radius:8px;padding:10px 12px;margin:10px 0}
+.empty{color:var(--muted);padding:12px 0}
+.empty p:first-child{margin-top:0}
+.line{border-top:1px solid var(--line);padding:10px 0}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.battle-layout{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(310px,1fr);grid-template-areas:"foes party" "foes receipt" "foes .";grid-template-rows:auto auto 1fr;align-items:start;gap:12px}
+#partyPanel{grid-area:party;padding:0}
+#foesPanel{grid-area:foes}
+#receiptPanel{grid-area:receipt}
+[hidden]{display:none!important}
+summary{padding:7px 0}
+.party-head,.log-summary,.audit-head{list-style:none}
+.party-head::-webkit-details-marker,.log-summary::-webkit-details-marker,.audit-head::-webkit-details-marker{display:none}
+.party-head{padding:12px 16px}
+.when-open,details[open]>.party-head .when-closed{display:none}
+details[open]>.party-head .when-open{display:inline}
+.party-top,.summary-title,.receipt-head{display:flex;align-items:center;gap:8px}
+.party-top{justify-content:space-between}
+.party-name{font-size:17px;font-weight:700}
+.count-pill{font-size:12px;border-radius:4px;padding:2px 6px;color:var(--green);background:var(--green-pale);white-space:nowrap}
+.disclose,.chev{font-size:13px;color:var(--muted)}
+.chev{display:inline-block;transition:transform .12s;line-height:1}
+details[open]>summary .chev{transform:rotate(90deg)}
+.party-head .preview{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:14px;margin-top:3px}
+.party-head .preview.warn{color:var(--red)}
+.party-body{border-top:1px solid var(--line);padding:10px 14px 14px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+.chips button{padding:8px;text-align:left;line-height:1.4;overflow-wrap:anywhere}
+.chips small{display:block;color:inherit;font-size:12px}
+.chips strong{font-size:14px}.chips .idno{font-size:12px;font-weight:400}
+.party-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}
+.quiet{color:#2c5e70;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;padding:5px 2px}
+.party-body details>summary{min-height:44px;padding:10px 0}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid #e0e7e6;text-align:right;padding:5px 2px}
+th:first-child{text-align:left;overflow-wrap:anywhere;max-width:7em}
+thead th{white-space:nowrap;font-size:12px;color:var(--muted)}tbody th{font-weight:550}
+.segments{display:inline-flex;gap:3px;background:#edf2f1;border-radius:9px;padding:3px;max-width:100%}
+.segments button{border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);padding:6px 12px;min-height:40px}
+.segments button[aria-pressed="true"]{background:white;border-color:#acbfbc;color:var(--ink);font-weight:700}
+.foe-tabs{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.grid.dex-view{grid-template-columns:repeat(2,minmax(0,1fr))}
+.foe{display:flex;min-width:0;align-items:stretch}
+.foe button.grow{text-align:left;padding:9px 12px;line-height:1.38;min-height:56px;width:100%;border-color:#c5d2d4;font-weight:650;overflow-wrap:anywhere}
+.foe small{display:block;color:var(--green);font-size:12px;font-weight:500;margin-top:3px}
+.foe button.grow:active,.chips button:active{background:#d6eae2}
+.dex-view .grow{border-radius:8px 0 0 8px}
+.foe .star{border:1px solid #c5d2d4;border-left:0;border-radius:0 8px 8px 0;color:#806018;font-size:20px;flex:none;width:44px;padding:0}
+.search-tools{margin-top:10px}.search-tools label{font-size:13px;color:var(--muted)}
+.search-row{display:flex;gap:5px;margin:4px 0}.search-row input{flex:1;width:0}
+#foeHint{font-size:13px;color:var(--muted);margin:8px 0 0}
+#moreFoes{margin-top:10px}
+#list>.empty{grid-column:1/-1}
+.receipt-head{justify-content:space-between;gap:6px}
+.receipt-head h2{font-size:15px}
+.receipt-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:3px 0}
+.receipt-main time,.idno{font-size:12px;color:var(--muted)}
+.receipt-deltas{list-style:none;padding:0;margin:4px 0}
+.receipt-deltas li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 10px;border-top:1px solid #e0e8e5;padding:4px 1px}
+.roster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:12px}
+.mon-card{padding:12px;border:1px solid var(--line);border-radius:10px}
+.mon-card .hint{margin:3px 0}
+.mon-card .actions{margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;text-align:center;margin:6px 0}
+.stats>div{background:#f0f4f3;border-radius:5px;padding:3px 0}
+.stats small{display:block;font-size:12px;line-height:1.4}
+.stats input{width:100%;padding:3px;text-align:center}.stats label{min-width:0}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:10px;min-width:0}
+input[type=checkbox]{min-height:0;width:18px;height:18px;vertical-align:middle;accent-color:var(--green)}
+form>label{display:block;margin:10px 0}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end}
+.filters label{display:grid;gap:3px;font-size:13px;color:var(--muted);min-width:0}
+.filters label>*{width:100%}
+.hist-count{color:var(--muted);font-size:13px;margin:8px 0}
+.day-title{font-size:14px;color:var(--muted);padding:9px 0 4px}
+.record{border-top:1px solid var(--line);scroll-margin-top:60px}
+.log-summary{min-height:44px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:9px 4px}
+.log-summary time{font-size:13px;color:var(--muted)}
+.log-main{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.log-summary .badge{font-size:12px;background:var(--red-pale);color:var(--red);border-radius:4px;padding:1px 5px}
+.log-summary .one-gain{color:var(--green);font-size:13px}
+.log-summary .chev{margin-left:auto}
+.record[open]>.log-summary{background:#f2f6f5}
+.record-body{padding:8px 4px 14px}
+.audit{background:#f3f6f5;border-radius:8px;padding:0 10px;margin-top:9px}
+.audit-head{display:flex;align-items:center;gap:6px;min-height:44px}
+.record-body .stats{max-width:470px}
+.help details{border-top:1px solid var(--line)}
+.help summary{font-weight:650;min-height:44px}
+#toast{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:94%;background:#20364a;color:white;padding:8px 14px;border-radius:9px;pointer-events:none;z-index:4;font-size:14px}
+a{color:#245e85}button:focus:not(:focus-visible){outline:none}
+@media(max-width:850px){
+ header>div,nav,main{padding-inline:12px}
+ header>div{min-height:48px;gap:7px}h1{font-size:19px}
+ nav{padding:0 6px;gap:0}nav button{flex:1;padding:5px 2px;font-size:14px}
+ main{padding-block:10px 24px}section,dialog{padding:13px}h2{font-size:18px}
+ .battle-layout,.split{grid-template-columns:minmax(0,1fr);gap:10px}
+ .battle-layout{grid-template-areas:"party" "foes" "receipt";grid-template-rows:auto}
+ .party-head{padding:9px 13px}.party-head .preview{margin:0}
+ .filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .section-head{margin-bottom:8px}
+}
+@media(max-width:540px){
+ .grid,.grid.dex-view{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .foe button.grow{padding:8px 9px}.dex-view button.grow{padding:8px 5px}
+ .stats:has(input){grid-template-columns:repeat(3,1fr)}
+ .stats small{font-size:11px}header small,.status{font-size:11px}
+ .log-summary{display:grid;grid-template-columns:minmax(0,1fr) 14px;gap:3px 6px}
+ .log-main,.one-gain{grid-column:1}
+ .log-summary .chev{grid-column:2;grid-row:1 / span 2;align-self:center}
+}
+@media(max-width:350px){
+ header>div,main{padding-inline:8px}header i{width:18px;height:18px}header i:after{inset:6px}h1{font-size:17px}nav button{font-size:13px}.foe .star{width:42px}
+}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}}
+
 </style>
-<header><div><i></i><b>努力値ノート</b><small>ファイアレッド</small><span id="statusText" class="status"></span></div></header>
-<aside><nav id="tabs"></nav></aside><main id="root">保存データを読み込み中…</main>
-<dialog id="modal"></dialog><div id="toast" role="status" hidden></div>
+<header><div><i aria-hidden="true"></i><h1>努力値ノート</h1><small>ファイアレッド</small><span id="statusText" class="status"></span></div></header>
+<aside><nav id="tabs" aria-label="メインメニュー"></nav></aside><main id="root">保存データを読み込み中…</main>
+<dialog id="modal" aria-labelledby="dialogHeading"></dialog><div id="toast" role="status" hidden></div>
 <script>
 "use strict";
 const dex=[["フシギダネ",[0,0,0,1,0,0]],["フシギソウ",[0,0,0,1,1,0]],["フシギバナ",[0,0,0,2,1,0]],["ヒトカゲ",[0,0,0,0,0,1]],["リザード",[0,0,0,1,0,1]],["リザードン",[0,0,0,3,0,0]],["ゼニガメ",[0,0,1,0,0,0]],["カメール",[0,0,1,0,1,0]],["カメックス",[0,0,0,0,3,0]],["キャタピー",[1,0,0,0,0,0]],["トランセル",[0,0,2,0,0,0]],["バタフリー",[0,0,0,2,1,0]],["ビードル",[0,0,0,0,0,1]],["コクーン",[0,0,2,0,0,0]],["スピアー",[0,2,0,0,1,0]],["ポッポ",[0,0,0,0,0,1]],["ピジョン",[0,0,0,0,0,2]],["ピジョット",[0,0,0,0,0,3]],["コラッタ",[0,0,0,0,0,1]],["ラッタ",[0,0,0,0,0,2]],["オニスズメ",[0,0,0,0,0,1]],["オニドリル",[0,0,0,0,0,2]],["アーボ",[0,1,0,0,0,0]],["アーボック",[0,2,0,0,0,0]],["ピカチュウ",[0,0,0,0,0,2]],["ライチュウ",[0,0,0,0,0,3]],["サンド",[0,0,1,0,0,0]],["サンドパン",[0,0,2,0,0,0]],["ニドラン♀",[1,0,0,0,0,0]],["ニドリーナ",[2,0,0,0,0,0]],["ニドクイン",[3,0,0,0,0,0]],["ニドラン♂",[0,1,0,0,0,0]],["ニドリーノ",[0,2,0,0,0,0]],["ニドキング",[0,3,0,0,0,0]],["ピッピ",[2,0,0,0,0,0]],["ピクシー",[3,0,0,0,0,0]],["ロコン",[0,0,0,0,0,1]],["キュウコン",[0,0,0,0,1,1]],["プリン",[2,0,0,0,0,0]],["プクリン",[3,0,0,0,0,0]],["ズバット",[0,0,0,0,0,1]],["ゴルバット",[0,0,0,0,0,2]],["ナゾノクサ",[0,0,0,1,0,0]],["クサイハナ",[0,0,0,2,0,0]],["ラフレシア",[0,0,0,3,0,0]],["パラス",[0,1,0,0,0,0]],["パラセクト",[0,2,1,0,0,0]],["コンパン",[0,0,0,0,1,0]],["モルフォン",[0,0,0,1,0,1]],["ディグダ",[0,0,0,0,0,1]],["ダグトリオ",[0,0,0,0,0,2]],["ニャース",[0,0,0,0,0,1]],["ペルシアン",[0,0,0,0,0,2]],["コダック",[0,0,0,1,0,0]],["ゴルダック",[0,0,0,2,0,0]],["マンキー",[0,1,0,0,0,0]],["オコリザル",[0,2,0,0,0,0]],["ガーディ",[0,1,0,0,0,0]],["ウインディ",[0,2,0,0,0,0]],["ニョロモ",[0,0,0,0,0,1]],["ニョロゾ",[0,0,0,0,0,2]],["ニョロボン",[0,0,3,0,0,0]],["ケーシィ",[0,0,0,1,0,0]],["ユンゲラー",[0,0,0,2,0,0]],["フーディン",[0,0,0,3,0,0]],["ワンリキー",[0,1,0,0,0,0]],["ゴーリキー",[0,2,0,0,0,0]],["カイリキー",[0,3,0,0,0,0]],["マダツボミ",[0,1,0,0,0,0]],["ウツドン",[0,2,0,0,0,0]],["ウツボット",[0,3,0,0,0,0]],["メノクラゲ",[0,0,0,0,1,0]],["ドククラゲ",[0,0,0,0,2,0]],["イシツブテ",[0,0,1,0,0,0]],["ゴローン",[0,0,2,0,0,0]],["ゴローニャ",[0,0,3,0,0,0]],["ポニータ",[0,0,0,0,0,1]],["ギャロップ",[0,0,0,0,0,2]],["ヤドン",[1,0,0,0,0,0]],["ヤドラン",[0,0,2,0,0,0]],["コイル",[0,0,0,1,0,0]],["レアコイル",[0,0,0,2,0,0]],["カモネギ",[0,1,0,0,0,0]],["ドードー",[0,1,0,0,0,0]],["ドードリオ",[0,2,0,0,0,0]],["パウワウ",[0,0,0,0,1,0]],["ジュゴン",[0,0,0,0,2,0]],["ベトベター",[1,0,0,0,0,0]],["ベトベトン",[1,1,0,0,0,0]],["シェルダー",[0,0,1,0,0,0]],["パルシェン",[0,0,2,0,0,0]],["ゴース",[0,0,0,1,0,0]],["ゴースト",[0,0,0,2,0,0]],["ゲンガー",[0,0,0,3,0,0]],["イワーク",[0,0,1,0,0,0]],["スリープ",[0,0,0,0,1,0]],["スリーパー",[0,0,0,0,2,0]],["クラブ",[0,1,0,0,0,0]],["キングラー",[0,2,0,0,0,0]],["ビリリダマ",[0,0,0,0,0,1]],["マルマイン",[0,0,0,0,0,2]],["タマタマ",[0,0,1,0,0,0]],["ナッシー",[0,0,0,2,0,0]],["カラカラ",[0,0,1,0,0,0]],["ガラガラ",[0,0,2,0,0,0]],["サワムラー",[0,2,0,0,0,0]],["エビワラー",[0,0,0,0,2,0]],["ベロリンガ",[2,0,0,0,0,0]],["ドガース",[0,0,1,0,0,0]],["マタドガス",[0,0,2,0,0,0]],["サイホーン",[0,0,1,0,0,0]],["サイドン",[0,2,0,0,0,0]],["ラッキー",[2,0,0,0,0,0]],["モンジャラ",[0,0,1,0,0,0]],["ガルーラ",[2,0,0,0,0,0]],["タッツー",[0,0,0,1,0,0]],["シードラ",[0,0,1,1,0,0]],["トサキント",[0,1,0,0,0,0]],["アズマオウ",[0,2,0,0,0,0]],["ヒトデマン",[0,0,0,0,0,1]],["スターミー",[0,0,0,0,0,2]],["バリヤード",[0,0,0,0,2,0]],["ストライク",[0,1,0,0,0,0]],["ルージュラ",[0,0,0,2,0,0]],["エレブー",[0,0,0,0,0,2]],["ブーバー",[0,0,0,2,0,0]],["カイロス",[0,2,0,0,0,0]],["ケンタロス",[0,1,0,0,0,1]],["コイキング",[0,0,0,0,0,1]],["ギャラドス",[0,2,0,0,0,0]],["ラプラス",[2,0,0,0,0,0]],["メタモン",[1,0,0,0,0,0]],["イーブイ",[0,0,0,0,1,0]],["シャワーズ",[2,0,0,0,0,0]],["サンダース",[0,0,0,0,0,2]],["ブースター",[0,2,0,0,0,0]],["ポリゴン",[0,0,0,1,0,0]],["オムナイト",[0,0,1,0,0,0]],["オムスター",[0,0,2,0,0,0]],["カブト",[0,0,1,0,0,0]],["カブトプス",[0,2,0,0,0,0]],["プテラ",[0,0,0,0,0,2]],["カビゴン",[2,0,0,0,0,0]],["フリーザー",[0,0,0,0,3,0]],["サンダー",[0,0,0,3,0,0]],["ファイヤー",[0,0,0,3,0,0]],["ミニリュウ",[0,1,0,0,0,0]],["ハクリュー",[0,2,0,0,0,0]],["カイリュー",[0,3,0,0,0,0]],["ミュウツー",[0,0,0,3,0,0]],["ミュウ",[3,0,0,0,0,0]],["チコリータ",[0,0,0,0,1,0]],["ベイリーフ",[0,0,1,0,1,0]],["メガニウム",[0,0,1,0,2,0]],["ヒノアラシ",[0,0,0,0,0,1]],["マグマラシ",[0,0,0,1,0,1]],["バクフーン",[0,0,0,3,0,0]],["ワニノコ",[0,1,0,0,0,0]],["アリゲイツ",[0,1,1,0,0,0]],["オーダイル",[0,2,1,0,0,0]],["オタチ",[0,1,0,0,0,0]],["オオタチ",[0,0,0,0,0,2]],["ホーホー",[1,0,0,0,0,0]],["ヨルノズク",[2,0,0,0,0,0]],["レディバ",[0,0,0,0,1,0]],["レディアン",[0,0,0,0,2,0]],["イトマル",[0,1,0,0,0,0]],["アリアドス",[0,2,0,0,0,0]],["クロバット",[0,0,0,0,0,3]],["チョンチー",[1,0,0,0,0,0]],["ランターン",[2,0,0,0,0,0]],["ピチュー",[0,0,0,0,0,1]],["ピィ",[0,0,0,0,1,0]],["ププリン",[1,0,0,0,0,0]],["トゲピー",[0,0,0,0,1,0]],["トゲチック",[0,0,0,0,2,0]],["ネイティ",[0,0,0,1,0,0]],["ネイティオ",[0,0,0,1,0,1]],["メリープ",[0,0,0,1,0,0]],["モココ",[0,0,0,2,0,0]],["デンリュウ",[0,0,0,3,0,0]],["キレイハナ",[0,0,0,0,3,0]],["マリル",[2,0,0,0,0,0]],["マリルリ",[3,0,0,0,0,0]],["ウソッキー",[0,0,2,0,0,0]],["ニョロトノ",[0,0,0,0,3,0]],["ハネッコ",[0,0,0,0,1,0]],["ポポッコ",[0,0,0,0,0,2]],["ワタッコ",[0,0,0,0,0,3]],["エイパム",[0,0,0,0,0,1]],["ヒマナッツ",[0,0,0,1,0,0]],["キマワリ",[0,0,0,2,0,0]],["ヤンヤンマ",[0,0,0,0,0,2]],["ウパー",[1,0,0,0,0,0]],["ヌオー",[2,0,0,0,0,0]],["エーフィ",[0,0,0,2,0,0]],["ブラッキー",[0,0,0,0,2,0]],["ヤミカラス",[0,0,0,0,0,1]],["ヤドキング",[0,0,0,0,3,0]],["ムウマ",[0,0,0,1,1,0]],["アンノーン",[0,1,0,1,0,0]],["ソーナンス",[2,0,0,0,0,0]],["キリンリキ",[0,0,0,2,0,0]],["クヌギダマ",[0,0,1,0,0,0]],["フォレトス",[0,0,2,0,0,0]],["ノコッチ",[1,0,0,0,0,0]],["グライガー",[0,0,1,0,0,0]],["ハガネール",[0,0,2,0,0,0]],["ブルー",[0,1,0,0,0,0]],["グランブル",[0,2,0,0,0,0]],["ハリーセン",[0,1,0,0,0,0]],["ハッサム",[0,2,0,0,0,0]],["ツボツボ",[0,0,1,0,1,0]],["ヘラクロス",[0,2,0,0,0,0]],["ニューラ",[0,0,0,0,0,1]],["ヒメグマ",[0,1,0,0,0,0]],["リングマ",[0,2,0,0,0,0]],["マグマッグ",[0,0,0,1,0,0]],["マグカルゴ",[0,0,2,0,0,0]],["ウリムー",[0,1,0,0,0,0]],["イノムー",[1,1,0,0,0,0]],["サニーゴ",[0,0,1,0,1,0]],["テッポウオ",[0,0,0,1,0,0]],["オクタン",[0,1,0,1,0,0]],["デリバード",[0,0,0,0,0,1]],["マンタイン",[0,0,0,0,2,0]],["エアームド",[0,0,2,0,0,0]],["デルビル",[0,0,0,1,0,0]],["ヘルガー",[0,0,0,2,0,0]],["キングドラ",[0,1,0,1,1,0]],["ゴマゾウ",[1,0,0,0,0,0]],["ドンファン",[0,1,1,0,0,0]],["ポリゴン２",[0,0,0,2,0,0]],["オドシシ",[0,1,0,0,0,0]],["ドーブル",[0,0,0,0,0,1]],["バルキー",[0,1,0,0,0,0]],["カポエラー",[0,0,0,0,2,0]],["ムチュール",[0,0,0,1,0,0]],["エレキッド",[0,0,0,0,0,1]],["ブビィ",[0,0,0,0,0,1]],["ミルタンク",[0,0,2,0,0,0]],["ハピナス",[2,0,0,0,0,0]],["ライコウ",[0,0,0,1,0,2]],["エンテイ",[1,2,0,0,0,0]],["スイクン",[0,0,1,0,2,0]],["ヨーギラス",[0,1,0,0,0,0]],["サナギラス",[0,2,0,0,0,0]],["バンギラス",[0,3,0,0,0,0]],["ルギア",[0,0,0,0,3,0]],["ホウオウ",[0,0,0,0,3,0]],["セレビィ",[3,0,0,0,0,0]],["キモリ",[0,0,0,0,0,1]],["ジュプトル",[0,0,0,0,0,2]],["ジュカイン",[0,0,0,0,0,3]],["アチャモ",[0,0,0,1,0,0]],["ワカシャモ",[0,1,0,1,0,0]],["バシャーモ",[0,3,0,0,0,0]],["ミズゴロウ",[0,1,0,0,0,0]],["ヌマクロー",[0,2,0,0,0,0]],["ラグラージ",[0,3,0,0,0,0]],["ポチエナ",[0,1,0,0,0,0]],["グラエナ",[0,2,0,0,0,0]],["ジグザグマ",[0,0,0,0,0,1]],["マッスグマ",[0,0,0,0,0,2]],["ケムッソ",[1,0,0,0,0,0]],["カラサリス",[0,0,2,0,0,0]],["アゲハント",[0,0,0,3,0,0]],["マユルド",[0,0,2,0,0,0]],["ドクケイル",[0,0,0,0,3,0]],["ハスボー",[0,0,0,0,1,0]],["ハスブレロ",[0,0,0,0,2,0]],["ルンパッパ",[0,0,0,0,3,0]],["タネボー",[0,0,1,0,0,0]],["コノハナ",[0,2,0,0,0,0]],["ダーテング",[0,3,0,0,0,0]],["スバメ",[0,0,0,0,0,1]],["オオスバメ",[0,0,0,0,0,2]],["キャモメ",[0,0,0,0,0,1]],["ペリッパー",[0,0,2,0,0,0]],["ラルトス",[0,0,0,1,0,0]],["キルリア",[0,0,0,2,0,0]],["サーナイト",[0,0,0,3,0,0]],["アメタマ",[0,0,0,0,0,1]],["アメモース",[0,0,0,1,1,0]],["キノココ",[1,0,0,0,0,0]],["キノガッサ",[0,2,0,0,0,0]],["ナマケロ",[1,0,0,0,0,0]],["ヤルキモノ",[0,0,0,0,0,2]],["ケッキング",[3,0,0,0,0,0]],["ツチニン",[0,0,1,0,0,0]],["テッカニン",[0,0,0,0,0,2]],["ヌケニン",[2,0,0,0,0,0]],["ゴニョニョ",[1,0,0,0,0,0]],["ドゴーム",[2,0,0,0,0,0]],["バクオング",[3,0,0,0,0,0]],["マクノシタ",[1,0,0,0,0,0]],["ハリテヤマ",[2,0,0,0,0,0]],["ルリリ",[1,0,0,0,0,0]],["ノズパス",[0,0,1,0,0,0]],["エネコ",[0,0,0,0,0,1]],["エネコロロ",[1,0,0,0,0,1]],["ヤミラミ",[0,1,1,0,0,0]],["クチート",[0,1,1,0,0,0]],["ココドラ",[0,0,1,0,0,0]],["コドラ",[0,0,2,0,0,0]],["ボスゴドラ",[0,0,3,0,0,0]],["アサナン",[0,0,0,0,0,1]],["チャーレム",[0,0,0,0,0,2]],["ラクライ",[0,0,0,0,0,1]],["ライボルト",[0,0,0,0,0,2]],["プラスル",[0,0,0,0,0,1]],["マイナン",[0,0,0,0,0,1]],["バルビート",[0,0,0,0,0,1]],["イルミーゼ",[0,0,0,0,0,1]],["ロゼリア",[0,0,0,1,0,0]],["ゴクリン",[1,0,0,0,0,0]],["マルノーム",[2,0,0,0,0,0]],["キバニア",[0,1,0,0,0,0]],["サメハダー",[0,2,0,0,0,0]],["ホエルコ",[1,0,0,0,0,0]],["ホエルオー",[2,0,0,0,0,0]],["ドンメル",[0,0,0,1,0,0]],["バクーダ",[0,1,0,1,0,0]],["コータス",[0,0,2,0,0,0]],["バネブー",[0,0,0,0,1,0]],["ブーピッグ",[0,0,0,0,2,0]],["パッチール",[0,0,0,1,0,0]],["ナックラー",[0,1,0,0,0,0]],["ビブラーバ",[0,1,0,0,0,1]],["フライゴン",[0,1,0,0,0,2]],["サボネア",[0,0,0,1,0,0]],["ノクタス",[0,1,0,1,0,0]],["チルット",[0,0,0,0,1,0]],["チルタリス",[0,0,0,0,2,0]],["ザングース",[0,2,0,0,0,0]],["ハブネーク",[0,1,0,1,0,0]],["ルナトーン",[0,0,0,2,0,0]],["ソルロック",[0,2,0,0,0,0]],["ドジョッチ",[1,0,0,0,0,0]],["ナマズン",[2,0,0,0,0,0]],["ヘイガニ",[0,1,0,0,0,0]],["シザリガー",[0,2,0,0,0,0]],["ヤジロン",[0,0,0,0,1,0]],["ネンドール",[0,0,0,0,2,0]],["リリーラ",[0,0,0,0,1,0]],["ユレイドル",[0,0,0,0,2,0]],["アノプス",[0,1,0,0,0,0]],["アーマルド",[0,2,0,0,0,0]],["ヒンバス",[0,0,0,0,0,1]],["ミロカロス",[0,0,0,0,2,0]],["ポワルン",[1,0,0,0,0,0]],["カクレオン",[0,0,0,0,1,0]],["カゲボウズ",[0,1,0,0,0,0]],["ジュペッタ",[0,2,0,0,0,0]],["ヨマワル",[0,0,1,0,1,0]],["サマヨール",[0,0,1,0,2,0]],["トロピウス",[2,0,0,0,0,0]],["チリーン",[0,0,0,1,1,0]],["アブソル",[0,2,0,0,0,0]],["ソーナノ",[1,0,0,0,0,0]],["ユキワラシ",[1,0,0,0,0,0]],["オニゴーリ",[2,0,0,0,0,0]],["タマザラシ",[1,0,0,0,0,0]],["トドグラー",[2,0,0,0,0,0]],["トドゼルガ",[3,0,0,0,0,0]],["パールル",[0,0,1,0,0,0]],["ハンテール",[0,1,1,0,0,0]],["サクラビス",[0,0,0,2,0,0]],["ジーランス",[1,0,1,0,0,0]],["ラブカス",[0,0,0,0,0,1]],["タツベイ",[0,1,0,0,0,0]],["コモルー",[0,0,2,0,0,0]],["ボーマンダ",[0,3,0,0,0,0]],["ダンバル",[0,0,1,0,0,0]],["メタング",[0,0,2,0,0,0]],["メタグロス",[0,0,3,0,0,0]],["レジロック",[0,0,3,0,0,0]],["レジアイス",[0,0,0,0,3,0]],["レジスチル",[0,0,2,0,1,0]],["ラティアス",[0,0,0,0,3,0]],["ラティオス",[0,0,0,3,0,0]],["カイオーガ",[0,0,0,3,0,0]],["グラードン",[0,3,0,0,0,0]],["レックウザ",[0,2,0,1,0,0]],["ジラーチ",[3,0,0,0,0,0]],["デオキシス",[0,1,0,1,0,1]]], stats=['HP','攻撃','防御','特攻','特防','素早さ'], items=['なし・その他','きょうせいギプス','がくしゅうそうち'], vitamins=['マックスアップ','タウリン','ブロムヘキシン','リゾチウム','キトサン','インドメタシン'];
@@ -73,49 +230,158 @@ const label=m=>esc(m.name)+' <small>#'+(m.id+1)+'</small>';
 const condition=m=>[m.active?'参加':'不参加',m.out?'ひんし・対象外':'',items[m.item],m.pk?'ポケルスあり':'ポケルスなし'].filter(Boolean).join(' / ');
 function numbers(v,edit=false){return '<div class="stats">'+stats.map((s,i)=>edit?'<label>'+s+'<input required type="number" inputmode="numeric" min="0" max="255" name="v'+i+'" value="'+v[i]+'"></label>':'<div><small>'+s+'</small>'+v[i]+'</div>').join('')+'</div>'}
 
+// View state only. None of these choices are written into the training records.
+const view={
+ partyOpen:matchMedia('(min-width:851px)').matches, totalsOpen:false, box:false,
+ foeLimit:24, mark:'', histOpen:new Set(), auditOpen:new Set(), scroll:[0,0,0,0]
+};
+const navTitles=['撃破を記録','手持ち・控え','履歴','保存・使い方'];
+const chev='<span class="chev" aria-hidden="true">▸</span>';
+function rememberBattle(){
+ const p=$('partyDetails'), v=$('current');
+ if(p)view.partyOpen=p.open;
+ if(v)view.totalsOpen=v.open
+}
 function render(){
- tabs.innerHTML=['撃破を記録','手持ち・控え','履歴','保存・使い方'].map((s,i)=>'<button class="'+(page===i?'on':'')+'" onclick="go('+i+')">'+s+'</button>').join('');
- root.innerHTML=[battle,roster,historyPage,help][page]();if(!page)enemies()
+ if(page===0)rememberBattle();
+ if(!tabs.children.length)tabs.innerHTML=navTitles.map((s,i)=>'<button onclick="go('+i+')">'+s+'</button>').join('');
+ [...tabs.children].forEach((b,i)=>{b.classList.toggle('on',i===page);if(i===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ root.innerHTML=[battle,roster,historyPage,help][page]();
+ if(page===0&&$('foesPanel'))drawFoesPane();
+ if(page===2)drawHistory()
 }
-function go(i){page=i;render();scrollTo(0,0)}
-// Leave enemy buttons, search input and scroll position intact on every tap.
+function go(i){
+ if(page===0)rememberBattle();
+ view.scroll[page]=scrollY;page=i;render();scrollTo(0,view.scroll[i]||0)
+}
+function toTeam(box=false){view.box=box;view.scroll[1]=0;go(1)}
 function refreshParty(){
- const current=$('current'), open=current?.open;
- const template=document.createElement('template');
- template.innerHTML=battle();
- const section=template.content.querySelector('section');
- if(open)section.querySelector('details').open=true;
- root.querySelector('section').replaceWith(section)
+ rememberBattle();
+ const focus=document.activeElement?.id;
+ const side=$('partyPanel');
+ if(!side){render();return}
+ side.innerHTML=partyContents();
+ const last=rows.findLast(r=>r.current.kind==='battle'), receipt=$('receiptPanel');
+ receipt.hidden=!last;
+ receipt.innerHTML=last?receiptContents(last):'';
+ if(focus&&document.activeElement===document.body)$(focus)?.focus({preventScroll:true})
 }
-function refreshHistory(i){
- const id='row'+i, before=$(id)?.getBoundingClientRect().top;
- const opened=[...root.querySelectorAll('details[id][open]')].map(el=>el.id);
- render();
- for(const key of opened)if($(key))$(key).open=true;
- if($(id)&&before!==undefined)scrollBy(0,$(id).getBoundingClientRect().top-before)
+function summaryNames(p){
+ const who=p.filter(eligible);
+ return who.slice(0,2).map(m=>esc(m.name)+(p.filter(n=>n.name===m.name).length>1?' #'+(m.id+1):'')+' ×'+mult(m)).join('、')+(who.length>2?'　ほか'+(who.length-2)+'体':'')
+}
+function partyContents(){
+ const p=party(),n=p.filter(eligible).length;
+ const compare='<table aria-label="手持ちの現在の努力値"><thead><tr><th scope="col">個体</th>'+stats.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+
+ p.map(m=>'<tr><th scope="row">'+label(m)+'</th>'+totals[m.id].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ return '<details id="partyDetails" '+(view.partyOpen?'open':'')+'><summary class="party-head" id="partySummary"><span class="party-top"><span class="summary-title"><span class="party-name">加算対象</span><span class="count-pill">'+n+' / '+p.length+'体</span></span><span class="disclose"><span class="when-closed">参加を変更</span><span class="when-open">閉じる</span> '+chev+'</span></span><span class="preview '+(n?'':'warn')+'">'+(n?summaryNames(p):'対象なし。このまま押すと＋0で記録します。')+'</span></summary>'+
+ '<div class="party-body"><small>戦闘に出た個体を選択。がくしゅうそうちは自動で対象。</small><div class="chips">'+p.map(m=>{
+ const text=m.out?'対象外・設定を開く':(m.active?'✓ 参加':'不参加')+(m.item===2?'・学習装置':'')+(eligible(m)?' ×'+mult(m):'');
+ return '<button id="member'+m.id+'" '+(m.out?'aria-haspopup="dialog"':'aria-pressed="'+m.active+'"')+' class="'+(eligible(m)?'sel':'')+'" onclick="toggle('+m.id+')"><strong>'+esc(m.name)+'</strong> <span class="idno">#'+(m.id+1)+'</span><small>'+text+'</small></button>'
+ }).join('')+'</div><details id="current" '+(view.totalsOpen?'open':'')+'><summary>能力別の努力値を比較</summary><div class="tablewrap">'+compare+'</div></details><button class="quiet" onclick="toTeam(false)">持ち物の設定・手持ちの入れ替え</button></div></details>'
+}
+function receiptContents(r){
+ const e=r.current,t=r.versions[0].time;
+ return '<div class="receipt-head"><h2>直近の撃破</h2><button id="undoLast" onclick="cancelOp('+r.i+')">'+(r.off?'↷ 復活':'↶ 取消')+'</button></div><p class="receipt-main"><strong>'+(r.off?'取消済み · ':'')+esc(dex[e.value][0])+'</strong><time>'+stamp(t).slice(11)+'</time></p>'+
+ '<ul class="receipt-deltas">'+(e.team.map((m,i)=>eligible(m)?'<li><span>'+label(m)+'</span><span class="plus">'+delta(r.result[i])+'</span></li>':'').join('')||'<li>対象なし　＋0</li>')+'</ul><button class="quiet" onclick="openRecord('+r.i+')">履歴で詳細を見る</button>'
 }
 function battle(){
- let p=party(),last=rows.findLast(r=>r.current.kind==='battle');
- return '<div class="split"><section><div class="row"><h2>手持ち <small>'+p.length+' / 6</small></h2><button class="push" onclick="go(1)">設定・入れ替え</button></div>'+
- (!p.length?'<div class="box">育てるポケモンを登録して始めましょう。<p><button class="primary wide" onclick="edit()">＋ 手持ちを登録</button></p></div>':
- '<small>タップで参加を切り替え。複数選択可。</small><div class="chips">'+p.map(m=>'<button aria-pressed="'+m.active+'" class="'+(eligible(m)?'sel':'')+'" onclick="toggle('+m.id+')"><b>'+esc(m.name)+'</b> #'+(m.id+1)+'<small>'+(m.out?'ひんし・対象外':(m.active?'✓ 参加':'不参加')+(m.item===2?'・学習':'')+(eligible(m)?' ×'+mult(m):''))+' <span style="display:inline-block;min-width:7ch;text-align:right">'+sum(totals[m.id])+'/510</span></small></button>').join('')+'</div>'+(p.some(eligible)?'':'<span class="tag">加算対象なし（撃破は＋0で記録）</span>')+'<details id="current"><summary>能力別の努力値</summary>'+p.map(m=>label(m)+numbers(totals[m.id])).join('')+'</details>')+
- '<div style="height:132px;overflow:auto">'+(last?'<div class="line"><div class="row"><small>直近の撃破 '+stamp(last.versions[0].time).slice(11)+'</small><button class="push" onclick="cancelOp('+last.i+')">'+(last.off?'↷ 復活':'↶ 取消')+'</button></div><b>'+(last.off?'取消済 ｜ ':'')+title(last.current)+'</b><div class="plus">'+brief(last)+'</div></div>':'<div class="box hint">直近の撃破がここに表示されます。<br>押し間違えたら「取消」で戻せます。</div>')+
- '</div></section><section><h2>倒したポケモン</h2><p class="hint">名前を押すと1回記録。☆で固定。表示は倍率をかける前の値です。</p><input class="wide" type="search" placeholder="名前・図鑑番号・能力で検索" aria-label="敵を検索" value="'+esc(query)+'" oninput="query=this.value;enemies()"><p class="row"><button id="fav" onclick="all=false;query=\'\';render()">★ 固定</button><button id="every" onclick="all=true;query=\'\';render()">全386種</button><small id="count"></small></p><div id="list" class="grid"></div></section></div>'
+ if(!party().length){
+ const box=meta.mons.length>0;
+ return '<section><h2>'+(box?'手持ちを選ぶ':'最初の手持ちを登録')+'</h2><p>'+(box?'現在、登録した個体はすべて控えにいます。':'名前と現在の努力値を登録すると、倒した相手を押すだけで記録できます。')+'</p><div class="row">'+(box?'<button class="primary" onclick="toTeam(true)">控えから手持ちへ</button>':'')+'<button class="'+(box?'':'primary')+'" onclick="edit()">＋ 手持ちを登録</button></div></section>'
+ }
+ const r=rows.findLast(x=>x.current.kind==='battle');
+ return '<div class="battle-layout"><section id="partyPanel" aria-label="加算対象の確認と変更">'+partyContents()+'</section>'+
+ '<section id="foesPanel" aria-labelledby="foesHeading"><div class="section-head"><h2 id="foesHeading">倒したポケモン</h2><small>名前を押して1匹分を記録</small></div><div class="foe-tabs"><div class="segments" role="group" aria-label="敵の選び方"><button id="fav" onclick="foeMode(false)">★ 固定</button><button id="every" onclick="foeMode(true)">図鑑・検索</button></div></div>'+
+ '<div id="searchTools" class="search-tools" hidden><label for="foeSearch">名前・図鑑番号・能力</label><div class="search-row"><input id="foeSearch" type="search" autocomplete="off" placeholder="例：こらった、019、素早さ" value="'+esc(query)+'"><button id="clearFoe" onclick="clearFoeQuery()">消去</button></div></div>'+
+ '<p id="foeHint"></p><div id="list" class="grid"></div><button id="moreFoes" class="wide" onclick="moreFoes()" hidden>さらに表示</button></section>'+
+ '<section id="receiptPanel" '+(r?'':'hidden')+'>'+(r?receiptContents(r):'')+'</section></div>'
 }
 function brief(r){return r.current.team.map((m,i)=>eligible(m)||r.current.kind!=='battle'?label(m)+' '+delta(r.result[i]):'').filter(Boolean).join(' ／ ')||'対象なし ＋0'}
-function toggle(i){let m=meta.mons[i];if(m.out)return edit(i);m.active=!m.active;persist();refreshParty()}
-function norm(s){return s.trim().normalize('NFKC').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).toUpperCase()}
-function enemies(){
- let q=norm(query),ids=q||all?dex.map((_,i)=>i).filter(i=>!q||norm(dex[i][0]).includes(q)||+q===i+1||stats.some((s,j)=>dex[i][1][j]&&(norm(s).includes(q)||['HP','コウゲキ','ボウギョ','トクコウ','トクボウ','スバヤサ'][j].includes(q)))):meta.pins;
- $('fav').className=!q&&!all?'sel':'';$('every').className=!q&&all?'sel':'';$('count').textContent=ids.length+'種';
- $('list').innerHTML=ids.map(i=>'<div class="foe"><button class="grow" onclick="hit('+i+')">'+dex[i][0]+'<small>'+delta({before:zero(),after:dex[i][1]})+'</small></button><button class="star" aria-label="'+dex[i][0]+'の固定切替" onclick="pin('+i+')">'+(meta.pins.includes(i)?'★':'☆')+'</button></div>').join('')|| (q?'該当なし':'全386種から☆で追加')
+function toggle(i){
+ const m=meta.mons[i];if(m.out)return edit(i);m.active=!m.active;persist();refreshParty()
 }
-function pin(i){meta.pins=meta.pins.includes(i)?meta.pins.filter(x=>x!==i):[...meta.pins,i];persist();enemies()}
-function hit(i){if(!party().length)return notify('手持ちを登録してください');let r=record('battle',i,party());notify('#'+(r.i+1)+' '+title(r.current)+' ｜ 合計＋'+sum(r.result.map(x=>sum(x.after)-sum(x.before))))}
-function roster(){return '<div class="split">'+[true,false].map(p=>'<section><div class="row"><h2>'+(p?'手持ち '+party().length+'/6':'控え')+'</h2>'+(!p||party().length<6?'<button class="push" onclick="edit(undefined,'+p+')">＋ 登録</button>':'')+'</div><p></p>'+meta.mons.filter(m=>m.party===p).map(m=>{
- let v=totals[m.id];return '<div class="line"><div class="row"><b>'+label(m)+'</b><small class="push">合計 '+sum(v)+' / 510</small></div><progress value="'+sum(v)+'" max="510"></progress><div class="hint">'+condition(m)+'</div>'+numbers(v)+'<div class="row"><button onclick="edit('+m.id+')">設定</button><button onclick="vit('+m.id+')">栄養剤</button><button class="push" onclick="move('+m.id+')">'+(p?'控えへ':'手持ちへ')+'</button></div></div>'}).join('')+'</section>').join('')+'</div>'}
+function norm(s){return s.trim().normalize('NFKC').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).toUpperCase()}
+const statKeys=[['H','HP','ヒットポイント','タイリョク','体力'],['A','攻撃','コウゲキ'],['B','防御','ボウギョ'],['C','特攻','トクコウ'],['D','特防','トクボウ'],['S','素早','素早サ','スバヤサ']];
+const dexNames=dex.map(d=>norm(d[0]));
+function foeMatches(i,q){
+ if(!q)return true;
+ if(/^#?[0-9]+$/.test(q))return Number(q.replace('#',''))===i+1;
+ const name=q.replace(/(メス|雌)$/,'♀').replace(/(オス|雄)$/,'♂');
+ return dexNames[i].includes(name)||statKeys.some((keys,j)=>dex[i][1][j]&&keys.some(k=>k===q||(q.length>=2&&k.includes(q))))
+}
+function foeMode(showAll){
+ all=showAll;drawFoesPane()
+}
+function drawFoesPane(){
+ const input=$('foeSearch');
+ input.oninput=()=>{query=input.value;view.foeLimit=24;enemies()};
+ $('fav').setAttribute('aria-pressed',String(!all));
+ $('every').setAttribute('aria-pressed',String(all));
+ $('searchTools').hidden=!all;enemies()
+}
+function clearFoeQuery(){query='';view.foeLimit=24;$('foeSearch').value='';enemies();$('foeSearch').focus({preventScroll:true})}
+function foeButton(i){
+ const pinned=meta.pins.includes(i), name=dex[i][0], base=delta({before:zero(),after:dex[i][1]});
+ return '<div class="foe"><button id="foe'+i+'" class="grow" aria-label="'+name+'を1匹記録、基本値 '+base+'" onclick="hit('+i+')">'+name+'<small>'+base+'</small></button>'+
+ (all?'<button id="pin'+i+'" class="star" aria-pressed="'+pinned+'" aria-label="'+name+'の固定" title="'+(pinned?'固定から外す':'固定に追加')+'" onclick="pin('+i+')">'+(pinned?'★':'☆')+'</button>':'')+'</div>'
+}
+function enemies(){
+ const q=norm(query);
+ const ids=all?dex.map((_,i)=>i).filter(i=>foeMatches(i,q)):meta.pins;
+ const visible=all?ids.slice(0,view.foeLimit):ids;
+ $('list').classList.toggle('dex-view',all);$('clearFoe').disabled=query==='';
+ $('foeHint').textContent=all?ids.length+'種'+(visible.length<ids.length?'中 '+visible.length+'種を表示':'')+' · ☆で固定 · 数値は倍率適用前':'固定 '+ids.length+'種 · 数値は倍率適用前';
+ $('list').innerHTML=visible.map(foeButton).join('')||(all?'<p class="empty">該当するポケモンがいません。名前・番号・能力を変えてください。</p>':'<p class="empty">「図鑑・検索」で、よく倒す相手の☆を押してください。</p>');
+ const more=$('moreFoes');more.hidden=!all||visible.length===ids.length;more.textContent='さらに'+Math.min(24,ids.length-visible.length)+'種を表示'
+}
+function moreFoes(){
+ const old=$('list').children.length;view.foeLimit+=24;enemies();
+ $('list').children[old]?.querySelector('button')?.focus({preventScroll:true})
+}
+function pin(i){
+ meta.pins=meta.pins.includes(i)?meta.pins.filter(n=>n!==i):[...meta.pins,i];persist();
+ // The same button keeps keyboard focus when its state changes.
+ const btn=$('pin'+i);if(btn){
+ const pinned=meta.pins.includes(i);btn.setAttribute('aria-pressed',String(pinned));btn.title=pinned?'固定から外す':'固定に追加';btn.textContent=pinned?'★':'☆'
+ }
+}
+function hit(i){
+ if(!party().length)return notify('手持ちを登録してください');
+ const r=record('battle',i,party());
+ const changes=r.result.map((x,j)=>eligible(r.current.team[j])?r.current.team[j].name+' '+delta(x):'').filter(Boolean);
+ notify(dex[i][0]+'を記録 · '+(changes[0]||'対象なし ＋0')+(changes.length>1?'　ほか'+(changes.length-1)+'体':''))
+}
+
+
+function chooseGroup(box){
+ view.box=box;drawRoster()
+}
+function roster(){
+ const p=party(), box=meta.mons.length-p.length;
+ return '<section aria-labelledby="teamHeading"><div class="section-head"><h2 id="teamHeading">手持ち・控え</h2></div><div class="foe-tabs"><div class="segments" role="group" aria-label="表示する個体"><button id="showParty" aria-pressed="'+(!view.box)+'" onclick="chooseGroup(false)">手持ち '+p.length+'/6</button><button id="showBox" aria-pressed="'+view.box+'" onclick="chooseGroup(true)">控え '+box+'体</button></div><button id="addMember" onclick="edit(undefined,!view.box)" '+(!view.box&&p.length===6?'hidden':'')+'>＋ 登録</button></div><div id="memberList" class="roster-grid">'+listMembers()+'</div></section>'
+}
+function drawRoster(){
+ $('showParty').setAttribute('aria-pressed',String(!view.box));
+ $('showBox').setAttribute('aria-pressed',String(view.box));
+ $('addMember').hidden=!view.box&&party().length===6;
+ $('memberList').innerHTML=listMembers()
+}
+function listMembers(){
+ const group=meta.mons.filter(m=>m.party!==view.box);
+ return group.map(m=>{
+ const v=totals[m.id];
+ return '<article class="mon-card"><div class="row"><strong>'+label(m)+'</strong><small class="push">合計 '+sum(v)+' / 510</small></div>'+
+ '<p class="hint">'+(m.party?condition(m):'控え · '+items[m.item]+' · '+(m.pk?'ポケルスあり':'ポケルスなし'))+'</p>'+
+ numbers(v)+'<div class="row actions"><button onclick="edit('+m.id+')">設定</button><button onclick="vit('+m.id+')">栄養剤</button><button class="push" onclick="move('+m.id+')">'+(m.party?'控えへ':'手持ちへ')+'</button></div></article>'
+ }).join('')||'<p class="empty">'+(view.box?'控えにはまだ個体がいません。':'手持ちは空です。「＋ 登録」または「控え」から追加できます。')+'</p>'
+}
+
+
 function form(title,body,submit,fn){
- modal.innerHTML='<form><h2>'+title+'</h2>'+body+'<p class="row"><button type="button" onclick="modal.close()">戻る</button><button class="primary push">'+submit+'</button></p></form>';
+ const origin=document.activeElement;
+ modal.onclose=()=>{if(origin?.id)$(origin.id)?.focus({preventScroll:true})};
+ modal.innerHTML='<form><h2 id="dialogHeading">'+title+'</h2>'+body+'<p class="row"><button type="button" onclick="modal.close()">戻る</button><button class="primary push">'+submit+'</button></p></form>';
  modal.firstChild.onsubmit=e=>{e.preventDefault();if(fn(new FormData(e.target))!==false)modal.close()};modal.showModal()
 }
 function select(name,list,value,allowed){return '<select name="'+name+'">'+list.map((s,i)=>allowed&&!allowed.has(i)?'':'<option value="'+i+'" '+(value===i?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select>'}
@@ -125,27 +391,109 @@ function values(f){let v=stats.map((_,j)=>+f.get('v'+j));if(sum(v)<=510)return v
 function edit(i,p=true){
  let fresh=i===undefined,m=fresh?{id:meta.mons.length,party:p,name:'',active:p&&!party().length,item:0}:meta.mons[i],prev=totals[m.id]||zero();
  form(fresh?(p?'手持ち':'控え')+'を登録':'個体の設定','<label>名前・ニックネーム<input class="wide" required maxlength="24" name="nickname" value="'+esc(m.name)+'"></label>'+settings(m)+'現在の努力値'+numbers(prev,true)+'<small>各255・合計510まで。数値を変更すると、この時点で6能力を上書きする記録が残ります。</small>','保存',f=>{
- let v=values(f),name=f.get('nickname').trim();if(!v||!name)return false;
+ let v=values(f),name=f.get('nickname').trim();if(!v)return false;if(!name){alert('名前を入力してください');return false}
  let n={...readSettings(f,m),name};meta.mons[m.id]=n;
  if(fresh||String(v)!==String(prev))record('set',v,[n]);else{persist();render()}
  })
 }
 function move(i){let m=meta.mons[i],p=party();
- function swap(other){if(other){other.party=false;other.active=false}m.party=!m.party;m.active=m.party&&!party().some(x=>x!==m&&x.active);persist();render()}
- if(!m.party&&p.length===6)form('控えに移す個体を選択','<p>'+select('swap',p.map(z=>z.name+' #'+(z.id+1)),0)+'</p>','入れ替える',f=>swap(p[+f.get('swap')]));else swap()
+ function swap(other){if(other){other.party=false;other.active=false}m.party=!m.party;m.active=m.party&&!party().some(x=>x!==m&&x.active);persist();render();notify(m.name+(m.party?'を手持ちへ':'を控えへ')+(other?' · '+other.name+'を控えへ':''))}
+ if(!m.party&&p.length===6)form('控えに移す個体を選択','<p>'+label(m)+' を手持ちに入れます。</p><label>控えに移す個体 '+requiredSelect('swap',p.map(z=>z.name+' #'+(z.id+1)),'選択してください')+'</label>','入れ替える',f=>swap(p[+f.get('swap')]));else swap()
+}
+function requiredSelect(name,list,placeholder){
+ return '<select name="'+name+'" required><option disabled selected value="">'+placeholder+'</option>'+list.map((s,i)=>'<option value="'+i+'">'+esc(s)+'</option>').join('')+'</select>'
 }
 const vitList=vitamins.map((s,i)=>s+'（'+stats[i]+'）');
-function vit(i){form('栄養剤を使う','<p>'+label(meta.mons[i])+'</p>'+select('vit',vitList,0)+'<p>1個で最大＋10。能力ごとに100、合計510まで。</p>','1個記録',f=>notify(delta(record('vit',+f.get('vit'),[meta.mons[i]]).result[0],true)))}
+function vit(i){form('栄養剤を使う','<p>'+label(meta.mons[i])+'</p><label>使う栄養剤 '+requiredSelect('vit',vitList,'種類を選択')+'</label><p>1個で最大＋10。能力ごとに100、合計510まで。</p>','1個記録',f=>notify(delta(record('vit',+f.get('vit'),[meta.mons[i]]).result[0],true)))}
 
 function detail(e,res){return e.team.map((m,j)=>'<div class="line">'+label(m)+' <b class="plus">'+delta(res[j],true)+'</b><div class="hint">'+(e.kind==='battle'?condition(m)+' ・ '+(eligible(m)?'×'+mult(m):'対象外')+' ｜ ':'')+'合計 '+sum(res[j].before)+' → '+sum(res[j].after)+'</div>'+numbers(res[j].after)+'</div>').join('')}
-function historyPage(){
- let hits=rows.filter(r=>(!day||r.versions.some(v=>stamp(v.time).startsWith(day)))&&(who===''||r.versions.some(v=>v.event.team.some(m=>m.id===+who)))).reverse();
- return '<section><h2>記録の履歴</h2><p class="row"><input aria-label="日付" type="date" value="'+day+'" onchange="day=this.value;limit=40;render()"><select aria-label="個体" onchange="who=this.value;limit=40;render()"><option value="">すべての個体</option>'+meta.mons.map(m=>'<option value="'+m.id+'" '+(who===String(m.id)?'selected':'')+'>'+esc(m.name)+' #'+(m.id+1)+'</option>').join('')+'</select><button onclick="day=who=\'\';render()">解除</button></p><p class="hint">'+hits.length+'件 ｜ 元の記録が新しい順。日付は訂正日も、個体は＋0も含みます。</p>'+
- hits.slice(0,limit).map(r=>{
- let e=r.current,first=r.versions[0],prior=log[r.i-1],rapid=e.kind==='battle'&&prior?.ref===undefined&&prior?.event.kind==='battle'&&prior.event.value===first.event.value&&first.time-prior.time>=0&&first.time-prior.time<3000;
- return '<details id="row'+r.i+'" class="line"><summary><small>'+stamp(first.time)+'　#'+(r.i+1)+'</small>　<b>'+title(e)+'</b> <span class="tag">'+(r.off?'取消済':r.versions.length>1?'訂正済':'')+(rapid?' ・3秒以内に連続記録':'')+'</span><div class="plus">'+brief(r)+'</div></summary><div class="row"><button onclick="revise('+r.i+')">訂正</button><button onclick="cancelOp('+r.i+')">'+(r.off?'復活':'取消')+'</button></div><p>現在の計算結果</p>'+detail(e,r.result)+'<details class="box"><summary>操作当時の記録（'+r.versions.length+'件）</summary>'+r.versions.map((v,j)=>'<p><b>'+stamp(v.time)+' '+(!j?'記録':v.off?'取消':r.versions[j-1].off?'再適用':'訂正')+' ｜ '+title(v.event)+'</b></p>'+detail(v.event,v.result)).join('')+'</details></details>'
- }).join('')+(hits.length>limit?'<button class="wide" onclick="limit+=40;render()">さらに40件</button>':'')+'</section>'
+// Flags describe the original input, even when its species was later corrected.
+function rapid(r){
+ const first=r.versions[0],p=log[r.i-1];
+ return first.event.kind==='battle'&&p?.ref===undefined&&p?.event.kind==='battle'&&p.event.value===first.event.value&&first.time>=p.time&&first.time-p.time<=3000
 }
+function histHits(){
+ return rows.filter(r=>(!day||r.versions.some(v=>stamp(v.time).startsWith(day)))&&
+ (who===''||r.versions.some(v=>v.event.team.some(m=>m.id===Number(who))))&&
+ (!view.mark||(view.mark==='rapid'?rapid(r):r.versions.length>1))).reverse()
+}
+function historyPage(){
+ return '<section aria-labelledby="histHeading"><div class="section-head"><h2 id="histHeading">記録の履歴</h2></div>'+
+ '<div class="filters"><label>日付<input id="histDay" type="date" value="'+day+'" onchange="histFilter()"></label>'+
+ '<label>個体<select id="histMon" onchange="histFilter()"><option value="">すべての個体</option>'+meta.mons.map(m=>'<option value="'+m.id+'" '+(who===String(m.id)?'selected':'')+'>'+esc(m.name)+' #'+(m.id+1)+'</option>').join('')+'</select></label>'+
+ '<label>操作の目印<select id="histMark" onchange="histFilter()"><option value="">すべての記録</option><option value="rapid" '+(view.mark==='rapid'?'selected':'')+'>3秒以内の連続記録</option><option value="edited" '+(view.mark==='edited'?'selected':'')+'>取消・訂正の履歴あり</option></select></label><button id="clearHist" onclick="clearHistoryFilters()">条件を解除</button></div>'+
+ '<p id="histCount" class="hist-count" role="status"></p><div id="histList"></div><button id="moreHist" class="wide" onclick="moreHistory()" hidden>さらに表示</button></section>'
+}
+function histFilter(){
+ day=$('histDay').value;who=$('histMon').value;view.mark=$('histMark').value;limit=40;drawHistory()
+}
+function clearHistoryFilters(){
+ day=who=view.mark='';limit=40;
+ $('histDay').value=$('histMon').value=$('histMark').value='';drawHistory();$('histDay').focus({preventScroll:true})
+}
+function histBody(r){
+ const e=r.current;
+ return '<div class="row"><button id="rev'+r.i+'" onclick="revise('+r.i+')">訂正</button><button id="cancel'+r.i+'" onclick="cancelOp('+r.i+')">'+(r.off?'復活':'取消')+'</button></div><h3>現在の計算結果</h3>'+detail(e,r.result)+
+ '<details class="audit" id="audit'+r.i+'" ontoggle="toggleAudit('+r.i+',this)" '+(view.auditOpen.has(r.i)?'open':'')+'><summary class="audit-head">操作当時の記録（'+r.versions.length+'件） '+chev+'</summary><div class="audit-body">'+(view.auditOpen.has(r.i)?auditBody(r):'')+'</div></details>'
+}
+function auditBody(r){
+ return r.versions.map((v,j)=>'<p><strong>'+stamp(v.time)+' '+(!j?'記録':v.off?'取消':r.versions[j-1].off?'再適用':'訂正')+' · '+title(v.event)+'</strong></p>'+detail(v.event,v.result)).join('')
+}
+let showingRows=new Map();
+function toggleAudit(i,d){
+ if(!d.isConnected)return;
+ if(d.open){view.auditOpen.add(i);if(!d.lastElementChild.hasChildNodes())d.lastElementChild.innerHTML=auditBody(showingRows.get(i))}
+ else{view.auditOpen.delete(i);d.lastElementChild.replaceChildren()}
+}
+function toggleRecord(i,d){
+ if(!d.isConnected)return;
+ const body=d.lastElementChild;
+ if(d.open){
+ view.histOpen.add(i);if(!body.hasChildNodes())body.innerHTML=histBody(showingRows.get(i))
+ }else{
+ view.histOpen.delete(i);view.auditOpen.delete(i);body.replaceChildren()
+ }
+}
+function histRow(r){
+ const first=r.versions[0],e=r.current,open=view.histOpen.has(r.i);
+ const changed=e.team.map((m,j)=>({m,x:r.result[j]})).filter(({m})=>who!==''?m.id===+who:e.kind!=='battle'||eligible(m));
+ const one=changed.length?label(changed[0].m)+' '+delta(changed[0].x)+(changed.length>1?'　ほか'+(changed.length-1)+'体':''):(who===''?'対象なし ＋0':'当時の個体を含む');
+ const mark=(r.off?'取消済':r.versions.length>1?'訂正あり':'');
+ return '<details class="record" id="row'+r.i+'" ontoggle="toggleRecord('+r.i+',this)" '+(open?'open':'')+'><summary class="log-summary" id="sum'+r.i+'"><span class="log-main"><time>'+stamp(first.time).slice(11)+'</time><strong>'+title(e)+'</strong><small>#'+(r.i+1)+'</small>'+
+ (mark?'<span class="badge">'+mark+'</span>':'')+(rapid(r)?'<span class="badge">3秒以内に連続</span>':'')+
+ '</span><span class="one-gain">'+one+'</span>'+chev+'</summary><div class="record-body">'+(open?histBody(r):'')+'</div></details>'
+}
+function drawHistory(){
+ const hits=histHits(),visible=hits.slice(0,limit);
+ showingRows=new Map(visible.map(r=>[r.i,r]));
+ $('clearHist').disabled=!day&&who===''&&!view.mark;
+ $('histCount').textContent=hits.length+'件 · '+(view.mark==='rapid'?'同じ敵を続けて押した2回目以降を表示':day?'訂正日も検索対象。元の記録日ごとに表示':'元の記録が新しい順');
+ let date='';
+ $('histList').innerHTML=visible.map(r=>{
+ const next=stamp(r.versions[0].time).slice(0,10),heading=next!==date?'<h3 class="day-title">'+next+'</h3>':'';
+ date=next;return heading+histRow(r)
+ }).join('')||'<p class="empty">'+(rows.length?'条件に合う記録はありません。':'まだ記録がありません。')+'</p>';
+ const b=$('moreHist');b.hidden=hits.length<=limit;b.textContent='さらに'+Math.min(40,Math.max(0,hits.length-limit))+'件を表示'
+}
+function moreHistory(){
+ const old=limit;limit+=40;drawHistory();
+ const r=[...showingRows.values()][old];if(r)$('sum'+r.i)?.focus({preventScroll:true})
+}
+function refreshHistory(i){
+ const id='row'+i, before=$(id)?.getBoundingClientRect().top, focus=document.activeElement?.id;
+ drawHistory();
+ if($(id)&&before!==undefined)scrollBy(0,$(id).getBoundingClientRect().top-before);
+ if(focus&&document.activeElement===document.body)$(focus)?.focus({preventScroll:true})
+}
+function openRecord(i){
+ // Explicit navigation from the receipt reveals the requested row, even under an old filter.
+ if(!histHits().some(r=>r.i===i))day=who=view.mark='';
+ const pos=histHits().findIndex(r=>r.i===i);if(pos<0)return;
+ limit=Math.max(limit,pos+1);view.histOpen.add(i);view.scroll[2]=0;go(2);
+ const el=$('row'+i);if(el){el.scrollIntoView({block:'start'});$('sum'+i).focus({preventScroll:true})}
+}
+
+
 function cancelOp(i){
  let r=rows.find(x=>x.i===i),e=r.current,action=r.off?'復活':'取消';
  record(e.kind,e.value,e.team,i,!r.off);notify('#'+(i+1)+' '+action+'・再計算しました')
@@ -166,7 +514,7 @@ function revise(i){
  record(e.kind,v,team,i);notify('訂正を保存しました')
  })
 }
-function help(){return '<div class="split"><section><h2>バックアップ</h2><p>'+meta.mons.length+'体 ・ '+log.length+'操作（取消・訂正を含む）</p><button class="wide primary" onclick="backup()">全データを書き出す</button><p><button class="wide" onclick="$(\'file\').click()">ファイルから復元</button><input hidden id="file" type="file" accept=".json" onchange="restore(this.files[0]);this.value=\'\'"></p><p>記録はこの端末のブラウザ内に自動保存します。端末間の同期や外部送信はありません。サイトデータの消去、容量不足、プライベートモードで失われる場合があります。定期的に書き出してください。</p></section><section><h2>記録のルール</h2><p>戦闘に出した個体をすべて参加にします。選択は次の撃破にも引き継ぎます。がくしゅうそうち所持者は不参加でも対象です。ひんし・Lv.100などは「ひんし・対象外」を指定します。</p><p>きょうせいギプスとポケルス（治癒後も）は各2倍、併用で4倍。各能力255、合計510まで加算します。能力計算では252〜255は同じ効果です。</p><p>時刻は端末の時計と表示時のタイムゾーンを使用します。履歴を開くと全員の内訳と元の記録が見られます。訂正後も、途中で手入力した努力値はその時点の確定値として扱います。</p><small>非公式ツール ｜ <a href="https://github.com/NEZIKI2149/firered-ev-note">ソース・参照データ</a></small></section></div>'}
+function help(){return '<div class="split"><section><h2>バックアップ</h2><p>'+meta.mons.length+'体 ・ '+log.length+'操作（取消・訂正を含む）</p><button class="wide primary" onclick="backup()">全データを書き出す</button><p><button class="wide" onclick="$(\'file\').click()">ファイルから復元</button><input hidden id="file" type="file" accept=".json" onchange="restore(this.files[0]);this.value=\'\'"></p><p class="hint">このブラウザに自動保存します。端末間の同期はありません。サイトデータを消す前や端末を替える前に、ファイルを書き出してください。プライベートモードの記録は失われる場合があります。</p></section><section class="help"><h2>使い方</h2><p></p><details><summary>誰にいくつ加算される？</summary><p>戦闘に出た個体をすべて「参加」にします。がくしゅうそうちを持つ個体は、不参加でも加算対象です。ひんし・Lv.100などの個体は設定で「ひんし・対象外」にしてください。</p><p>きょうせいギプスとポケルス（治癒後も）はそれぞれ2倍、併用すると4倍。各能力255、合計510まで加算します。252〜255は能力値への効果が同じです。</p></details><details><summary>よく倒す相手を固定したい</summary><p>「撃破を記録」の「図鑑・検索」で相手を探し、☆を押します。★を押すと固定を解除します。能力名のほか、H・A・B・C・D・Sでも検索できます。</p></details><details><summary>押し間違いを調べたい</summary><p>履歴の「操作の目印」で3秒以内の連続記録や訂正済みの操作を絞り込みます。日時は端末の時計によるものです。「操作当時の記録」を開くと訂正前の数値も確認できます。</p><p>過去の記録を訂正すると、その後の努力値を再計算します。途中で手入力した数値は、その時点の確定値として扱います。</p></details><p><small>非公式ツール · <a href="https://github.com/NEZIKI2149/firered-ev-note">ソース・参照データ</a></small></p></section></div>'}
 function backup(){
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'fr-note-1',meta,log})],{type:'application/json'}));a.download='努力値-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
@@ -188,7 +536,7 @@ async function restore(file){
  if(!file)return;let x;
  try{x=JSON.parse(await file.text());validate(x)}catch{return alert('有効な努力値ノートのバックアップではありません')}
  if(failed||!confirm('現在の全記録を、ファイルの'+x.meta.mons.length+'体・'+x.log.length+'操作で置き換えます。元には戻せません。復元しますか？'))return;
- meta={...x.meta,rev:meta.rev};log=x.log;day=who=query='';replay();persist(null,true);go(0)
+ meta={...x.meta,rev:meta.rev};log=x.log;day=who=query=view.mark='';all=false;limit=40;view.box=false;view.foeLimit=24;view.histOpen.clear();view.auditOpen.clear();view.scroll.fill(0);replay();persist(null,true);go(0)
 }
 function error(){root.textContent='保存領域を開けません。ブラウザでサイトデータの保存を許可して再読み込みしてください。'}
 try{
